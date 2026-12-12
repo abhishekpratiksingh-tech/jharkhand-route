@@ -120,6 +120,7 @@ h2{font:600 11px/1 var(--display);letter-spacing:.09em;text-transform:uppercase;
   <section id="whoSec" class="search" hidden>
     <h2><label for="who">Your name</label></h2>
     <input id="who" type="text" placeholder="Type your name once, it is saved with each accept or reject" autocomplete="name" maxlength="40">
+    <div class="hint" id="whoHint" style="color:var(--no)"></div>
   </section>
   <section class="search">
     <h2><label for="q">Find a town</label></h2>
@@ -255,6 +256,7 @@ try{WHO=localStorage.getItem('jh-route-who')||''}catch(e){}
 try{const s=JSON.parse(localStorage.getItem(LS)||'{}');for(const k in s)if(T[k]&&(s[k]==='accept'||s[k]==='reject'))dec[k]=s[k]}catch(e){}
 function saveLocal(){try{localStorage.setItem(LS,JSON.stringify(dec))}catch(e){}}
 function setDec(k,v){
+  if(SHEET_API&&!WHO){$('whoSec').scrollIntoView({block:'center'});$('who').focus();$('whoHint').textContent='Type your name first. Accept and reject work after that.';return}
   if(dec[k]===v)v='';
   if(v)dec[k]=v;else delete dec[k];
   saveLocal();compute();render();
@@ -510,7 +512,7 @@ $('modeChips').innerHTML=`<button type="button" class="chip" data-mode="pass">Pa
 setPlan('all','pass');
 if(SHEET_API){
   $('whoSec').hidden=false;$('who').value=WHO;
-  $('who').addEventListener('input',()=>{WHO=$('who').value.trim().slice(0,40);try{localStorage.setItem('jh-route-who',WHO)}catch(e){}});
+  $('who').addEventListener('input',()=>{WHO=$('who').value.trim().slice(0,40);if(WHO)$('whoHint').textContent='';try{localStorage.setItem('jh-route-who',WHO)}catch(e){}});
   pullSheet();setInterval(()=>{if(!document.hidden)pullSheet()},20000);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)pullSheet()});
 }
