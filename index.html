@@ -117,6 +117,10 @@ h2{font:600 11px/1 var(--display);letter-spacing:.09em;text-transform:uppercase;
     <div class="chips" id="modeChips"></div>
     <div class="hint">Pass by means driving into the town and through it without a halt. Accept and reject marks are common to all four plans.</div>
   </section>
+  <section id="whoSec" class="search" hidden>
+    <h2><label for="who">Your name</label></h2>
+    <input id="who" type="text" placeholder="Type your name once, it is saved with each accept or reject" autocomplete="name" maxlength="40">
+  </section>
   <section class="search">
     <h2><label for="q">Find a town</label></h2>
     <input id="q" type="search" placeholder="Type a town or district, e.g. Daltonganj" autocomplete="off">
@@ -245,6 +249,9 @@ const stopH=t=>t.p?TIMES[state.mode].h[t.pr]:TIMES[state.mode].nopop;
 /* ---------- decisions: saved on the device, and shared when the page has its data store ---------- */
 const LS='jh-route-decisions-v2';
 let dec={},DB=null;
+const SHEET_API='https://script.google.com/macros/s/AKfycbw8pie4omCfAz593FD-yJXGg99PqEzfF9UNmezZaDsn2_O8W52oONMJ8liSHC25RCY0/exec';
+let WHO='',by={},pending={};
+try{WHO=localStorage.getItem('jh-route-who')||''}catch(e){}
 try{const s=JSON.parse(localStorage.getItem(LS)||'{}');for(const k in s)if(T[k]&&(s[k]==='accept'||s[k]==='reject'))dec[k]=s[k]}catch(e){}
 function saveLocal(){try{localStorage.setItem(LS,JSON.stringify(dec))}catch(e){}}
 function setDec(k,v){
@@ -253,6 +260,33 @@ function setDec(k,v){
   saveLocal();compute();render();
   if(state.sel===k)selectTown(T[k],false);
   if(DB){try{Promise.resolve(DB.doc('decisions2/'+k).set({k,s:v})).catch(()=>{})}catch(e){}}
+  if(SHEET_API){pending[k]=v;by[k]={who:WHO||'no name',t:new Date().toISOString()};pushSheet()}
+}
+/* ---------- team sync through a Google Sheet (only when SHEET_API is set) ---------- */
+let pushing=false;
+const hhmm=()=>new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});
+async function pushSheet(){
+  if(pushing)return;pushing=true;
+  try{
+    for(const k of Object.keys(pending)){
+      const v=pending[k];
+      const r=await fetch(SHEET_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({k,s:v,who:WHO||'no name',town:T[k].n,district:T[k].d})});
+      const j=await r.json();if(!j.ok)throw new Error('refused');
+      if(pending[k]===v)delete pending[k];
+    }
+    $('sync').textContent='Saved to the team sheet at '+hhmm();
+  }catch(e){$('sync').textContent='Could not reach the team sheet. Saved on this device, will retry.'}
+  pushing=false;
+}
+async function pullSheet(){
+  try{
+    const j=await (await fetch(SHEET_API)).json(),m=j.decisions||{};let ch=false;
+    for(const k in m){if(!T[k]||k in pending)continue;const v=m[k].s==='accept'||m[k].s==='reject'?m[k].s:'';
+      by[k]={who:String(m[k].who||''),t:String(m[k].t||'')};
+      if((dec[k]||'')!==v){if(v)dec[k]=v;else delete dec[k];ch=true}}
+    if(ch){saveLocal();compute();render();if(state.sel)selectTown(T[state.sel],false)}
+    if(!Object.keys(pending).length)$('sync').textContent='In sync with the team sheet, checked at '+hhmm();else pushSheet();
+  }catch(e){$('sync').textContent='Could not reach the team sheet. Showing what is saved on this device.'}
 }
 
 /* ---------- route maths: rejected towns drop out, the day still ends at its night halt ---------- */
@@ -401,7 +435,7 @@ function selectTown(t,centre){
   const where=!d?`<p><b>Not in this plan.</b> It has a population figure, so it is only in the plan for all places.</p>`:dec[t.k]==='reject'?`<p><b>Day ${t.day}</b>, rejected and taken off the route.</p>`
     :`<p><b>Day ${t.day}, stop ${t.seq} of ${d.active}.</b> ${t.leg} km after ${esc(t.prev)}. Stop ${t.ord} of the whole trip.</p>`;
   $('cardT').textContent=t.n;
-  $('cardB').innerHTML=`<p>${esc(t.d)} district · <b>P${t.pr}</b> · ${esc(t.cat)}</p><p>Population <b>${fpop(t.p)}</b> ${t.p?'(2026 approx)':'(not reported in the sheet)'}</p>${where}<p>${t.fromR} km by road from Ranchi${t.rt==='-'?', estimated':' as per the sheet'}${t.cq==='A'?'. Location approximate':''}.</p>${t.rem?`<p>${esc(t.rem)}</p>`:''}${decBtns(t.k)}${t.day&&state.day!==t.day?`<button type="button" class="go" data-go="${t.day}">Show Day ${t.day} on the map</button>`:''}`;
+  $('cardB').innerHTML=`<p>${esc(t.d)} district · <b>P${t.pr}</b> · ${esc(t.cat)}</p><p>Population <b>${fpop(t.p)}</b> ${t.p?'(2026 approx)':'(not reported in the sheet)'}</p>${where}<p>${t.fromR} km by road from Ranchi${t.rt==='-'?', estimated':' as per the sheet'}${t.cq==='A'?'. Location approximate':''}.</p>${t.rem?`<p>${esc(t.rem)}</p>`:''}${by[t.k]&&by[t.k].who&&dec[t.k]?`<p>Marked by <b>${esc(by[t.k].who)}</b></p>`:''}${decBtns(t.k)}${t.day&&state.day!==t.day?`<button type="button" class="go" data-go="${t.day}">Show Day ${t.day} on the map</button>`:''}`;
   $('card').hidden=false;
   if(centre){const [x,y]=P(t.lo,t.la);const w=Math.min(view.w,HOME.w/2.6),h=w*view.h/view.w;view={x:x-w/2,y:y-h/2,w,h}}
   applyView();
@@ -474,6 +508,12 @@ $('copyBtn').onclick=async()=>{
 $('planChips').innerHTML=`<button type="button" class="chip" data-plan="all"></button><button type="button" class="chip" data-plan="small"></button>`;
 $('modeChips').innerHTML=`<button type="button" class="chip" data-mode="pass">Pass by only</button><button type="button" class="chip" data-mode="stop">Stop and look around</button>`;
 setPlan('all','pass');
+if(SHEET_API){
+  $('whoSec').hidden=false;$('who').value=WHO;
+  $('who').addEventListener('input',()=>{WHO=$('who').value.trim().slice(0,40);try{localStorage.setItem('jh-route-who',WHO)}catch(e){}});
+  pullSheet();setInterval(()=>{if(!document.hidden)pullSheet()},20000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)pullSheet()});
+}
 new ResizeObserver(()=>applyView()).observe(svg);
 
 /* shared decisions, when the page's data store is available */
