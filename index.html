@@ -140,6 +140,7 @@ a.dir:hover{border-color:var(--accent)}
     <div class="tiles" id="tiles"></div>
     <div class="cover" id="cover"></div>
     <div class="hint" id="beatHint"></div>
+    <div class="hint" id="geoHint"></div>
   </section>
   <section id="daySec"></section>
   <section>
@@ -158,6 +159,8 @@ a.dir:hover{border-color:var(--accent)}
     <p><b>Directions</b> opens Google Maps with driving directions from where you are to that town. The day link opens the whole day's stops in order. Google Maps takes at most 9 stops between start and end in one link, so a long day is split into two or three links. Places are sent to Google by name and district, so check that it picked the right place, mainly for small block HQs.</p>
     <p><b>Approved beats:</b> the 137 rows of JHARKHAND.xlsx, read on 13 Dec 2026, drawn at the start and end coordinates given there with the average rent per sq ft. Each beat is attached to the nearest place on the plan, so a beat listed under Giridih that sits at Bagodar shows with Bagodar. Ranchi and Silli beats are on the map but Ranchi and Silli are not stops. One row (Parsudih Market) has a typo in its start point, so its end point is used. Directions to a beat use its exact coordinates.</p>
     <p><b>Bishwanath plan with beats:</b> the same 104 places and trips as the 10,000 and above plan. Inside each town its approved beats are listed in driving order, nearest first from the side you arrive. Each beat adds 4 minutes to the day. The day's Google Maps link goes through the beats themselves by coordinates. To keep Day 10 within reach, Khelari, Bachra and Ratu move from Day 10 to Day 12. With Stop and look around it shows the same days as the plan without beats.</p>
+    <p><b>Field mode:</b> open a day and the Next stop box shows where to go now. Navigate opens Google Maps, Done marks the place visited and brings up the next one. Each place and each beat can be rated 1 to 5 on market, audience, rent and competition, with a note. Me shows your live location where the browser allows it. Visited marks, ratings and notes save to the team sheet once its script is the newer version, and on this device until then.</p>
+    <p><b>DAV schools:</b> tags come from DAV's zone lists and a school directory, checked on 12 Dec 2026 for about 105 places. No tag means none was found, which is weaker than none exists.</p>
     <p><b>Map:</b> street map from OpenStreetMap, where the browser can load it. In the plan with beats, the open day's road line runs through every beat from one end to the other, in driving order. Town dots sit where the data puts them, so a dot beside its town on the street map means that location needs correcting.</p>
     <p><b>Reject</b> takes a town off the route and the km and hours of that day drop.</p>
   </section>
@@ -215,7 +218,7 @@ body.osm .nstop .nl.bl{color:#8a5200}
 .zoom button{width:36px;height:36px;border-radius:8px;border:1px solid var(--line);background:var(--panel);font:600 17px/1 var(--display)}
 .zoom{align-items:flex-end}
 .zoom button.txt{font-size:11px}
-.zoom #beatT{width:auto;padding:0 8px}
+.zoom #beatT,.zoom #meT{width:auto;padding:0 8px;min-width:36px}
 .step{position:absolute;left:14px;top:14px;right:64px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .step button{height:36px;border-radius:8px;border:1px solid var(--line);background:var(--panel);font:600 13px/1 var(--display);padding:0 12px}
 .step button:disabled{opacity:.4;cursor:default}
@@ -232,6 +235,34 @@ body.osm .nstop .nl.bl{color:#8a5200}
 .card p b{color:var(--ink)}
 .card .dec{margin-top:10px}
 .card .dec button{flex:1}
+.go{margin-top:6px;width:100%;border:1px solid var(--line);background:transparent;border-radius:6px;padding:7px;font-size:12px;font-weight:500}
+.go[aria-pressed="true"]{border-color:var(--ok);color:var(--ok)}
+.field{border:2px solid var(--accent);border-radius:10px;padding:12px;margin-top:14px;display:flex;flex-direction:column;gap:8px}
+.fh{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;color:var(--muted)}
+.fh b{color:var(--accent);font:700 11px var(--display);letter-spacing:.08em;text-transform:uppercase}
+.fbar{height:5px;background:var(--line);border-radius:3px;overflow:hidden}
+.fbar i{display:block;height:100%;background:var(--ok)}
+.field h3{font:600 18px/1.2 var(--display);margin:0}
+.field p{margin:0;font-size:12.5px;color:var(--muted)}
+.frow{display:flex;gap:8px}
+.big{flex:1;min-height:44px;font-size:14px!important;font-weight:600!important;border-radius:8px!important;display:flex;align-items:center;justify-content:center}
+a.dir.big{background:var(--accent);color:var(--panel);border-color:var(--accent);flex-basis:0}
+button.big{border:1px solid var(--line);background:transparent}
+.field .dec button{flex:1;min-height:40px}
+.rate{display:flex;flex-direction:column;gap:4px;margin-top:6px}
+.rate>div{display:flex;align-items:center;gap:4px}
+.rate span{flex:1;font-size:12px;color:var(--muted)}
+.rate button{width:30px;height:28px;border:1px solid var(--line);background:transparent;border-radius:5px;font-size:12px;padding:0}
+.rate button[aria-pressed="true"]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+.note{font:inherit;font-size:13px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:7px 9px;width:100%;margin-top:2px}
+@media print{
+  .stage,.noprint,.field,.rail-scroll>*:not(#daySec),.dec,.nav,.gmaps,a.dir{display:none!important}
+  html,body{height:auto;background:#fff}
+  .app{display:block;height:auto}
+  .rail{border:0;display:block}
+  .rail-scroll{overflow:visible;padding:0;display:block}
+  .row,.brow{break-inside:avoid}
+}
 .card .go{margin-top:6px;width:100%;border:1px solid var(--line);background:transparent;border-radius:6px;padding:6px;font-size:12px;font-weight:500}
 .card .x{position:absolute;right:8px;top:6px;border:0;background:transparent;font-size:18px;line-height:1;padding:4px 6px;color:var(--muted)}
 @media (max-width:860px){
@@ -257,6 +288,7 @@ body.osm .nstop .nl.bl{color:#8a5200}
     <button type="button" id="zin" aria-label="Zoom in">+</button>
     <button type="button" id="zout" aria-label="Zoom out">&minus;</button>
     <button type="button" id="zfit" class="txt" aria-label="Fit the view">Fit</button>
+    <button type="button" id="meT" class="txt" aria-pressed="false" aria-label="Show my location on the map">Me</button>
     <button type="button" id="beatT" class="txt" aria-pressed="true" aria-label="Show or hide approved beats">Beats</button>
   </div>
   <div class="legend" id="legend"></div>
@@ -301,21 +333,36 @@ const node=k=>k==='ranchi'?START:T[k];
 const stopH=t=>t.p?TIMES[state.mode].h[t.pr]:TIMES[state.mode].nopop;
 
 /* ---------- decisions: saved on the device, and shared when the page has its data store ---------- */
-const LS='jh-route-decisions-v2';
+const DAV={"yes":{"khelari":"DAV Co-op Sr. Sec. School, Khalari","barkakana":"DAV PS CCL Barkakana","ramgarh-cantonment":"Agrasen DAV, Bharechnagar","bundu":"DAV PS Bundu","khunti":"SS DAV Khunti, TCI DAV Govindpur","gumla":"DAV PS Gumla","simdega":"DAV PS Simdega","lohardaga":"DAV PS Lohardaga","latehar":"DAV PS Latehar","garhwa":"DAV PS Garhwa","daltonganj":"MK DAV Daltonganj","bachra":"DAV PS Bachra","chatra":"DAV PS Chatra","hazaribagh":"DAV Canary Hill, DAV Junior","barhi":"DAV PS Barhi","gidi":"DAV PS Giddi","jhumri-telaiya":"PVSS DAV","kujju":"DAV CCL Ara-Kuju","patratu":"DAV PTPS Patratu","saria":"SRK DAV Suria (confirm it is this Saria)","jamshedpur":"DAV Bistupur, DAV NIT Adityapur","baharagora":"DAV PS Baharagora","jhinkpani":"DAV PS Jhinkpani","gua":"DAV PS Gua","chaibasa":"SJ DAV Chaibasa","noamundi":"Tata DAV Noamundi","dhanbad":"Koylanagar, Kusunda, Alkusha, Moonidih, Sindri","nirsa":"DAV Mugma Area","dugda":"DAV PS Dugda","bokaro-steel-city":"Sector IV, Sector VI, DAV Ispat","phusro":"DAV Dhori (CCL)","giridih":"BNS DAV, DAV CCL Giridih","deoghar":"GD DAV, two schools","jamtara":"SD DAV Jamtara"},"near":{"kodarma":"Jhumri Telaiya, about 8 km","okni":"Hazaribagh, next door","saunda-bhurkunda":"DAV Urimari","chitarpur":"DAV CCL Rajrappa","mandu":"Tata DAV Ghato, DAV Kedla","muri":"MAS DAV Silli","manoharpur":"DAV Chiria","gomia":"DAV Swang, DAV TTPS Lalpania","bermo":"DAV Kathara, DAV Dhori","bokaro-thermal":"DAV Kathara","chandrapura":"DAV Bhandaridah","chas":"Bokaro Steel City","chirkunda":"DAV Mugma, Nirsa"}};
+const BK={};BEATS.forEach(b=>{b.k='b-'+b.i;BK[b.k]=b});
+const known=k=>!!(T[k]||BK[k]);
+const LS='jh-route-decisions-v2',LSM='jh-route-notes-v1';
+/* per place: visited, four 1 to 5 ratings and a note */
+let meta={};
+try{const s=JSON.parse(localStorage.getItem(LSM)||'{}');for(const k in s)if(known(k))meta[k]=s[k]}catch(e){}
+const RATE=[['m','Market'],['a','Audience'],['r','Rent'],['c','Competition']];
 let dec={},DB=null;
 const SHEET_API='https://script.google.com/macros/s/AKfycbw8pie4omCfAz593FD-yJXGg99PqEzfF9UNmezZaDsn2_O8W52oONMJ8liSHC25RCY0/exec';
 let WHO='',by={},pending={};
 try{WHO=localStorage.getItem('jh-route-who')||''}catch(e){}
-try{const s=JSON.parse(localStorage.getItem(LS)||'{}');for(const k in s)if(T[k]&&(s[k]==='accept'||s[k]==='reject'))dec[k]=s[k]}catch(e){}
-function saveLocal(){try{localStorage.setItem(LS,JSON.stringify(dec))}catch(e){}}
+try{const s=JSON.parse(localStorage.getItem(LS)||'{}');for(const k in s)if(known(k)&&(s[k]==='accept'||s[k]==='reject'))dec[k]=s[k]}catch(e){}
+function saveLocal(){try{localStorage.setItem(LS,JSON.stringify(dec));localStorage.setItem(LSM,JSON.stringify(meta))}catch(e){}}
+const needName=()=>{if(SHEET_API&&!WHO){$('whoSec').scrollIntoView({block:'center'});$('who').focus();$('whoHint').textContent='Type your name first. Marks and notes are saved after that.';return true}return false};
+function queue(k){if(SHEET_API){pending[k]=1;by[k]={who:WHO||'no name',t:new Date().toISOString()};pushSheet()}}
+function setMeta(k,patch,quiet){
+  if(needName())return;
+  meta[k]=Object.assign({},meta[k],patch);saveLocal();queue(k);
+  if(!quiet){render();if(state.sel===k)selectTown(T[k],false);if(BK[k]&&state.beat===BK[k].i)showBeat(BK[k],false)}
+}
 function setDec(k,v){
-  if(SHEET_API&&!WHO){$('whoSec').scrollIntoView({block:'center'});$('who').focus();$('whoHint').textContent='Type your name first. Accept and reject work after that.';return}
+  if(needName())return;
   if(dec[k]===v)v='';
   if(v)dec[k]=v;else delete dec[k];
   saveLocal();compute();render();
   if(state.sel===k)selectTown(T[k],false);
+  if(BK[k]&&state.beat===BK[k].i)showBeat(BK[k],false);
   if(DB){try{Promise.resolve(DB.doc('decisions2/'+k).set({k,s:v})).catch(()=>{})}catch(e){}}
-  if(SHEET_API){pending[k]=v;by[k]={who:WHO||'no name',t:new Date().toISOString()};pushSheet()}
+  queue(k);
 }
 /* ---------- team sync through a Google Sheet (only when SHEET_API is set) ---------- */
 let pushing=false;
@@ -324,10 +371,11 @@ async function pushSheet(){
   if(pushing)return;pushing=true;
   try{
     for(const k of Object.keys(pending)){
-      const v=pending[k];
-      const r=await fetch(SHEET_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({k,s:v,who:WHO||'no name',town:T[k].n,district:T[k].d})});
+      const mm=meta[k]||{},snap=JSON.stringify([dec[k]||'',mm]);
+      const r=await fetch(SHEET_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({k,s:dec[k]||'',who:WHO||'no name',town:T[k]?T[k].n:'Beat: '+BK[k].n,district:T[k]?T[k].d:BK[k].city,
+        market:mm.m||0,audience:mm.a||0,rent:mm.r||0,competition:mm.c||0,note:mm.note||'',visited:!!mm.v})});
       const j=await r.json();if(!j.ok)throw new Error('refused');
-      if(pending[k]===v)delete pending[k];
+      if(snap===JSON.stringify([dec[k]||'',meta[k]||{}]))delete pending[k];
     }
     $('sync').textContent='Saved to the team sheet at '+hhmm();
   }catch(e){$('sync').textContent='Could not reach the team sheet. Saved on this device, will retry.'}
@@ -336,10 +384,14 @@ async function pushSheet(){
 async function pullSheet(){
   try{
     const j=await (await fetch(SHEET_API)).json(),m=j.decisions||{};let ch=false;
-    for(const k in m){if(!T[k]||k in pending)continue;const v=m[k].s==='accept'||m[k].s==='reject'?m[k].s:'';
+    const num=x=>{x=+x;return x>=1&&x<=5?Math.round(x):0};
+    for(const k in m){if(!known(k)||k in pending)continue;const v=m[k].s==='accept'||m[k].s==='reject'?m[k].s:'';
       by[k]={who:String(m[k].who||''),t:String(m[k].t||'')};
-      if((dec[k]||'')!==v){if(v)dec[k]=v;else delete dec[k];ch=true}}
-    if(ch){saveLocal();compute();render();if(state.sel)selectTown(T[state.sel],false)}
+      if((dec[k]||'')!==v){if(v)dec[k]=v;else delete dec[k];ch=true}
+      if('note' in m[k]||'visited' in m[k]){const nm={m:num(m[k].market),a:num(m[k].audience),r:num(m[k].rent),c:num(m[k].competition),note:String(m[k].note||'').slice(0,300),v:m[k].visited===true||m[k].visited==='TRUE'?1:0};
+        if(JSON.stringify(nm)!==JSON.stringify(Object.assign({m:0,a:0,r:0,c:0,note:'',v:0},meta[k]))){meta[k]=nm;ch=true}}}
+    const typing=document.activeElement&&document.activeElement.classList.contains('note');
+    if(ch){saveLocal();compute();if(!typing){render();if(state.sel)selectTown(T[state.sel],false)}}
     if(!Object.keys(pending).length)$('sync').textContent='In sync with the team sheet, checked at '+hhmm();else pushSheet();
   }catch(e){$('sync').textContent='Could not reach the team sheet. Showing what is saved on this device.'}
 }
@@ -391,18 +443,25 @@ $('legend').innerHTML=[
 ].map(([g,t])=>`<div><svg width="14" height="14" viewBox="0 0 14 14">${g}</svg>${t}</div>`).join('');
 
 /* ---------- map: Leaflet. OpenStreetMap tiles and road-following routes load where the browser allows them; without them the district outline and straight lines remain ---------- */
+let hasTiles=false;
 const cv=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-const dhex=id=>cv('--d'+((id-1)%6+1));
-const map=L.map('map',{zoomControl:false,attributionControl:false,zoomSnap:.25,minZoom:6,maxZoom:19});
+/* on the light street map the colours of the light theme are used, whatever the page theme */
+const DAYHEX=['#4b2fb8','#c2410c','#0f766e','#b4236b','#1f66b5','#7a5c00'];
+const dhex=id=>hasTiles?DAYHEX[(id-1)%6]:cv('--d'+((id-1)%6+1));
+const map=L.map('map',{zoomControl:false,attributionControl:false,zoomSnap:.25,minZoom:7,maxZoom:19,maxBoundsViscosity:.7});
 L.control.attribution({position:'bottomright',prefix:false}).addTo(map);
 for(const [n,z] of [['dist',250],['routes',410],['beats',420],['towns',430]]){map.createPane(n).style.zIndex=z}
-let hasTiles=false;
 const distLayer=L.featureGroup(GEO.flatMap(d=>d.r.map(r=>L.polygon(r.map(([lo,la])=>[la,lo]),{pane:'dist',interactive:false})))).addTo(map);
 function styleDist(){distLayer.setStyle(hasTiles?{color:cv('--accent'),weight:1.2,opacity:.45,fillOpacity:0}:{color:cv('--land-line'),weight:1,opacity:1,fillColor:cv('--land'),fillOpacity:1})}
 const tiles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'Map data &copy; OpenStreetMap contributors'}).addTo(map);
-tiles.on('tileload',()=>{if(!hasTiles){hasTiles=true;document.body.classList.add('osm');styleDist();applyView()}});
+tiles.on('tileload',()=>{if(!hasTiles){hasTiles=true;document.body.classList.add('osm');styleDist();drawRoutes();applyView()}});
 const HOMEB=distLayer.getBounds();
+map.setMaxBounds(HOMEB.pad(.45));
 map.fitBounds(HOMEB,{padding:[8,8]});
+/* until the person moves the map themselves, keep it fitted when the page finishes laying out or the window changes size */
+let userMoved=false;
+map.on('dragstart',()=>{userMoved=true});
+for(const ev of ['wheel','touchstart'])map.getContainer().addEventListener(ev,()=>{userMoved=true},{passive:true});
 const routeLayer=L.layerGroup().addTo(map),roadLine=L.polyline([],{pane:'routes',weight:5,opacity:.95,lineJoin:'round'}).addTo(map),beatPath=L.layerGroup().addTo(map);
 const beatLayer=L.layerGroup().addTo(map),beatLabels=L.layerGroup().addTo(map),numLayer=L.layerGroup().addTo(map);
 const townEls=towns.map(t=>{const m=L.circleMarker([t.la,t.lo],{pane:'towns',radius:5,weight:2,fillOpacity:1}).addTo(map);
@@ -470,13 +529,13 @@ function drawRoutes(){
   });
 }
 function applyView(){
-  const C={panel:cv('--panel'),ink:cv('--ink'),ok:cv('--ok'),no:cv('--no'),nosoft:cv('--no-soft'),muted:cv('--muted'),beat:cv('--beat')};
+  const C={panel:cv('--panel'),ink:cv('--ink'),ok:cv('--ok'),no:cv('--no'),nosoft:cv('--no-soft'),muted:hasTiles?'#667079':cv('--muted'),beat:hasTiles?'#b26a00':cv('--beat')};
   const day=DAYS.find(d=>d.id===state.day);
   for(const o of townEls){
     const t=o.t,on=townOn(t),dc=dec[t.k]||'',sel=state.sel===t.k,num=!!day&&on&&t.seq!==null;
     const rad=t.day===null?2.5:!t.p?3.2:[8,6.5,5.2,4.2][t.pr];
     o.m.setStyle({radius:sel?rad+3:rad,color:sel?C.ink:dc==='accept'?C.ok:dc==='reject'?C.no:t.day===null?C.muted:dhex(t.day),weight:sel?3.5:2,
-      dashArray:dc==='reject'&&!sel?'2 3':null,fillColor:dc==='accept'?C.ok:dc==='reject'?C.nosoft:C.panel,opacity:num&&!sel?0:on?1:.2,fillOpacity:num&&!sel?0:on?1:.2});
+      dashArray:dc==='reject'&&!sel?'2 3':null,fillColor:dc==='accept'?C.ok:dc==='reject'?C.nosoft:hasTiles?'#ffffff':C.panel,opacity:num&&!sel?0:on?1:.2,fillOpacity:num&&!sel?0:on?1:.2});
   }
   for(const o of beatEls){
     const tw=o.b.town&&T[o.b.town],on=!tw||townOn(tw)||state.beat===o.b.i,sel=state.beat===o.b.i;
@@ -488,24 +547,45 @@ function applyView(){
     for(const o of beatEls){const m=bmid(o.b);if(!bd.contains(m))continue;
       L.marker(m,{interactive:false,icon:L.divIcon({className:'nstop',iconSize:[0,0],html:`<span class="nl bl">${o.b.ord&&WB()&&T[o.b.town].seq?T[o.b.town].seq+o.b.ord+' ':''}${esc(o.b.n)}</span>`})}).addTo(beatLabels)}}
 }
-function fitHome(){map.fitBounds(HOMEB,{padding:[8,8]})}
+function fitHome(){userMoved=false;map.invalidateSize();map.fitBounds(HOMEB,{padding:[8,8]})}
 function fitActive(){
   const d=DAYS.find(d=>d.id===state.day);if(!d)return fitHome();
+  userMoved=false;map.invalidateSize();
   map.fitBounds(L.latLngBounds([d.from,d.night,...d.stops].map(k=>[node(k).la,node(k).lo])),{padding:[60,60],maxZoom:13});
 }
 map.on('click',()=>{state.sel=null;state.beat=null;$('card').hidden=true;applyView()});
 map.on('zoomend moveend',()=>{if(state.beats)applyView()});
-$('zin').onclick=()=>map.zoomIn();$('zout').onclick=()=>map.zoomOut();$('zfit').onclick=fitActive;
+$('zin').onclick=()=>{userMoved=true;map.zoomIn()};$('zout').onclick=()=>{userMoved=true;map.zoomOut()};$('zfit').onclick=fitActive;
 styleDist();
 $('cardX').onclick=()=>{state.sel=null;state.beat=null;$('card').hidden=true;applyView()};
+document.addEventListener('change',e=>{const n=e.target.closest('[data-note]');if(n)setMeta(n.dataset.note,{note:n.value.trim().slice(0,300)},true)});
+/* live location, where the browser allows it */
+let geoWatch=null,meMarker=null,lastGeoRender=0;
+$('meT').onclick=()=>{
+  if(geoWatch!==null){navigator.geolocation.clearWatch(geoWatch);geoWatch=null;me=null;if(meMarker){meMarker.remove();meMarker=null}$('meT').setAttribute('aria-pressed','false');$('geoHint').textContent='';render();return}
+  if(!navigator.geolocation){$('geoHint').textContent='This browser does not share location.';return}
+  let first=true;$('meT').setAttribute('aria-pressed','true');$('geoHint').textContent='Finding your location. Allow it if the browser asks.';
+  geoWatch=navigator.geolocation.watchPosition(p=>{
+    me={la:p.coords.latitude,lo:p.coords.longitude};$('geoHint').textContent='Your location is the blue dot on the map.';
+    if(!meMarker)meMarker=L.circleMarker([me.la,me.lo],{pane:'towns',radius:8,color:'#fff',weight:3,fillColor:'#1a73e8',fillOpacity:1,interactive:false}).addTo(map);else meMarker.setLatLng([me.la,me.lo]);
+    const typing=document.activeElement&&document.activeElement.classList.contains('note');
+    if(first){first=false;map.setView([me.la,me.lo],Math.max(map.getZoom(),12));render();lastGeoRender=Date.now()}
+    else if(!typing&&Date.now()-lastGeoRender>60000){render();lastGeoRender=Date.now()}
+  },()=>{$('geoHint').textContent='Could not get your location. Check that location is switched on and allowed for this page.';navigator.geolocation.clearWatch(geoWatch);geoWatch=null;$('meT').setAttribute('aria-pressed','false')},{enableHighAccuracy:true,maximumAge:15000,timeout:20000});
+};
 $('beatT').onclick=()=>{state.beats=!state.beats;$('beatT').setAttribute('aria-pressed',String(state.beats));if(state.beats)beatLayer.addTo(map);else beatLayer.remove();applyView()};
+const rateUI=(k,pre)=>{const m=meta[k]||{};return `<div class="rate">${RATE.map(([f,l])=>`<div><span>${l}</span>${[1,2,3,4,5].map(v=>`<button type="button" data-rate="${f}" data-v="${v}" data-k="${k}" aria-pressed="${m[f]===v}" aria-label="${l} ${v} of 5">${v}</button>`).join('')}</div>`).join('')}<input class="note" id="${pre}-note-${k}" type="text" maxlength="300" data-note="${k}" value="${esc(m.note||'')}" placeholder="Note, for example why accept or reject" aria-label="Note"></div>`};
+const rated=k=>{const m=meta[k]||{};return RATE.some(([f])=>m[f])?RATE.map(([f])=>m[f]||'-').join(' '):''};
+const davLine=k=>DAV.yes[k]?`<p><b>DAV school in town:</b> ${esc(DAV.yes[k])}</p>`:DAV.near[k]?`<p><b>DAV school close by:</b> ${esc(DAV.near[k])}</p>`:'';
+const visBtn=k=>`<button type="button" class="go" data-vis="${k}" aria-pressed="${!!(meta[k]&&meta[k].v)}">${meta[k]&&meta[k].v?'Visited. Tap to undo':'Mark as visited'}</button>`;
+const beatBtns=b=>`<div class="dec"><button type="button" class="a" data-dec="accept" data-k="${b.k}" aria-pressed="${dec[b.k]==='accept'}">Accept</button><button type="button" class="r" data-dec="reject" data-k="${b.k}" aria-pressed="${dec[b.k]==='reject'}">Reject</button><a class="dir" href="${GM}&destination=${b.la1},${b.lo1}" target="_blank" rel="noopener">Directions to this beat</a></div>`;
 const rupee=r=>'\u20B9'+r+' per sq ft';
 const beatList=k=>TB[k]?`<div class="blist"><b>${TB[k].length} approved ${TB[k].length===1?'beat':'beats'}</b>${TB[k].map(b=>`<button type="button" data-beat="${b.i}">${esc(b.n)}<span>\u20B9${esc(b.rent)}</span></button>`).join('')}</div>`:'';
 function showBeat(b,centre){
   state.beat=b.i;state.sel=null;
   const tw=b.town==='ranchi'?START:b.town?T[b.town]:null,len=Math.round(hav({la:b.la1,lo:b.lo1},{la:b.la2,lo:b.lo2})*1000);
   $('cardT').textContent=b.n;
-  $('cardB').innerHTML=`<p><b>Approved beat</b> · listed under ${esc(b.city)}</p><p>Average rent <b>${rupee(esc(b.rent))}</b></p><p>${len?'Stretch of about '+len+' m':'Single point'}${tw?' · nearest place on the plan: '+esc(tw.n)+(tw.day?' (Day '+tw.day+')':''):''}</p>${b.note?`<p>${esc(b.note)}</p>`:''}<div class="dec"><a class="dir" href="https://www.google.com/maps/dir/?api=1&travelmode=driving&destination=${b.la1},${b.lo1}" target="_blank" rel="noopener">Directions to this beat</a></div>${tw&&tw.day?`<button type="button" class="go" data-town-open="${tw.k}">Show ${esc(tw.n)}</button>`:''}`;
+  $('cardB').innerHTML=`<p><b>Approved beat</b> · listed under ${esc(b.city)}</p><p>Average rent <b>${rupee(esc(b.rent))}</b></p><p>${len?'Stretch of about '+len+' m':'Single point'}${tw?' · nearest place on the plan: '+esc(tw.n)+(tw.day?' (Day '+tw.day+')':''):''}</p>${b.note?`<p>${esc(b.note)}</p>`:''}${by[b.k]&&by[b.k].who&&dec[b.k]?`<p>Marked by <b>${esc(by[b.k].who)}</b></p>`:''}${beatBtns(b)}${rateUI(b.k,'card')}${tw&&tw.day?`<button type="button" class="go" data-town-open="${tw.k}">Show ${esc(tw.n)}</button>`:''}`;
   $('card').hidden=false;
   if(centre)map.setView(bmid(b),Math.max(map.getZoom(),16));
   applyView();
@@ -535,7 +615,7 @@ function selectTown(t,centre){
   const where=!d?`<p><b>Not in this plan.</b> ${state.plan.startsWith('bish')&&(t.k==='bundu'||t.k==='tamar')?'Left out of the Bishwanath travel plans on request.':'Its population is under 10,000 or not reported, so it is only in the plans that take every place.'}</p>`:dec[t.k]==='reject'?`<p><b>Day ${t.day}</b>, rejected and taken off the route.</p>`
     :`<p><b>Day ${t.day}, stop ${t.seq} of ${d.active}.</b> ${t.leg} km after ${esc(t.prev)}. Stop ${t.ord} of the whole trip.</p>`;
   $('cardT').textContent=t.n;
-  $('cardB').innerHTML=`<p>${esc(t.d)} district · <b>P${t.pr}</b> · ${esc(t.cat)}</p><p>Population <b>${fpop(t.p)}</b> ${t.p?'(2026 approx)':'(not reported in the sheet)'}</p>${where}<p>${t.fromR} km by road from Ranchi.</p><p>${t.cq==='O'?'Location corrected from OpenStreetMap, the sheet had it approximate.':t.cq==='A'?'Location is approximate and could not be checked. Confirm on the phone map before driving.':'Location as per the sheet.'}</p>${t.rem?`<p>${esc(t.rem)}</p>`:''}${by[t.k]&&by[t.k].who&&dec[t.k]?`<p>Marked by <b>${esc(by[t.k].who)}</b></p>`:''}${decBtns(t.k)}${beatList(t.k)}${t.day&&state.day!==t.day?`<button type="button" class="go" data-go="${t.day}">Show Day ${t.day} on the map</button>`:''}`;
+  $('cardB').innerHTML=`<p>${esc(t.d)} district · <b>P${t.pr}</b> · ${esc(t.cat)}</p><p>Population <b>${fpop(t.p)}</b> ${t.p?'(2026 approx)':'(not reported in the sheet)'}</p>${where}<p>${t.fromR} km by road from Ranchi.</p><p>${t.cq==='O'?'Location corrected from OpenStreetMap, the sheet had it approximate.':t.cq==='A'?'Location is approximate and could not be checked. Confirm on the phone map before driving.':'Location as per the sheet.'}</p>${t.rem?`<p>${esc(t.rem)}</p>`:''}${by[t.k]&&by[t.k].who&&dec[t.k]?`<p>Marked by <b>${esc(by[t.k].who)}</b></p>`:''}${davLine(t.k)}${decBtns(t.k)}${rateUI(t.k,'card')}${visBtn(t.k)}${beatList(t.k)}${t.day&&state.day!==t.day?`<button type="button" class="go" data-go="${t.day}">Show Day ${t.day} on the map</button>`:''}`;
   $('card').hidden=false;
   if(centre)map.setView([t.la,t.lo],Math.max(map.getZoom(),11));
   applyView();
@@ -544,9 +624,26 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('[data-dec]');if(b){e.stopPropagation();setDec(b.dataset.k,b.dataset.dec);return}
   const bb_=e.target.closest('[data-beat]');if(bb_&&!e.target.closest('a.dir')){e.stopPropagation();showBeat(BEATS[+bb_.dataset.beat],true);return}
   const to_=e.target.closest('[data-town-open]');if(to_){e.stopPropagation();const tt=T[to_.dataset.townOpen];if(state.day!==tt.day)setDay(tt.day);selectTown(tt,true);return}
+  const rt=e.target.closest('[data-rate]');if(rt){e.stopPropagation();const k=rt.dataset.k,f=rt.dataset.rate,v=+rt.dataset.v;setMeta(k,{[f]:(meta[k]||{})[f]===v?0:v});return}
+  const vs=e.target.closest('[data-vis]');if(vs){e.stopPropagation();const k=vs.dataset.vis;setMeta(k,{v:meta[k]&&meta[k].v?0:1});return}
+  const rc=e.target.closest('[data-reach]');if(rc){e.stopPropagation();setMeta(rc.dataset.reach,{v:1});const f=document.querySelector('.field');if(f)f.scrollIntoView({block:'nearest'});return}
+  if(e.target.id==='printDay'){try{window.print()}catch(err){}return}
   const g=e.target.closest('[data-go]');if(g){e.stopPropagation();const k=state.sel;setDay(+g.dataset.go);if(k)selectTown(T[k],false)}
 },true);
 
+/* field mode: the next place of the open day that is neither visited nor rejected */
+let me=null;
+function fieldPanel(day){
+  const live=day.stops.filter(k=>dec[k]!=='reject'),done=live.filter(k=>meta[k]&&meta[k].v).length,k=live.find(k=>!(meta[k]&&meta[k].v));
+  const bar=`<div class="fbar"><i style="width:${live.length?Math.round(done/live.length*100):0}%"></i></div>`;
+  if(!k)return `<div class="field"><div class="fh"><b>Day ${day.id} done</b><span>${done} of ${live.length} visited</span></div>${bar}<p>Every stop of this day is marked visited.${day.id<DAYS.length?' Open Day '+(day.id+1)+' when you start again.':''}</p></div>`;
+  const t=T[k],away=me?Math.round(hav(me,t)*ROAD):null,first=t.bord&&t.bord[0];
+  return `<div class="field"><div class="fh"><b>Next stop · ${t.seq} of ${live.length}</b><span>${done} visited</span></div>${bar}
+    <h3>${esc(t.n)} <span class="pp pp${t.pr}">P${t.pr}</span></h3>
+    <p>${t.leg} km after ${esc(t.prev)}${away!==null?' · you are about '+away+' km away':''}${t.bord?' · '+t.bord.length+' beats, first is '+esc(first.n):''}</p>
+    <div class="frow noprint"><a class="dir big" href="${first?GM+'&destination='+first.la1+','+first.lo1:dirUrl(t)}" target="_blank" rel="noopener">Navigate</a><button type="button" class="big" data-reach="${k}">Done, next stop</button></div>
+    ${decBtns(k).replace(/<a class="dir".*?<\/a>/,'')}${rateUI(k,'field')}</div>`;
+}
 function render(){
   const n=s=>towns.filter(t=>t.day!==null&&dec[t.k]===s).length;
   const inPlan=towns.filter(t=>t.day!==null),live=inPlan.filter(t=>dec[t.k]!=='reject');
@@ -560,17 +657,19 @@ function render(){
   $('stepDot').style.background=day?dcol(day.id):'var(--muted)';
   $('prevD').disabled=!day||day.id===1;$('nextD').disabled=!!day&&day.id===DAYS.length;$('allD').disabled=!day;
   if(!day){
-    $('daySec').innerHTML=`<h2>Day by day</h2><div class="days">`+DAYS.map(d=>(d.trip&&d.tday===1?`<div class="trip"><b>Trip ${d.trip}</b> · ${d.tdays} ${d.tdays===1?'day':'days'} · ${DAYS.filter(x=>x.trip===d.trip).reduce((a,x)=>a+x.active,0)} stops · ${DAYS.filter(x=>x.trip===d.trip).reduce((a,x)=>a+x.km,0).toLocaleString('en-IN')} km<small>Ranchi and back. Biggest towns: ${esc(d.tname)}</small></div>`:'')+`<button type="button" class="day" data-day="${d.id}"><span class="dn" style="background:${dcol(d.id)}">D${d.id}</span><span class="day-name">${esc(d.name)}<small>${d.active} ${d.active===1?'stop':'stops'}${d.via?' · '+esc(d.via):''}</small></span><span class="day-km"><b>${d.km} km</b>${fhr(d.driveH+d.stopH)}</span></button>`).join('')+`</div><div class="hint">Tap a day to see its stops in order on the map.</div>`;
+    $('daySec').innerHTML=`<h2>Day by day</h2><div class="days">`+DAYS.map(d=>(d.trip&&d.tday===1?`<div class="trip"><b>Trip ${d.trip}</b> · ${d.tdays} ${d.tdays===1?'day':'days'} · ${DAYS.filter(x=>x.trip===d.trip).reduce((a,x)=>a+x.active,0)} stops · ${DAYS.filter(x=>x.trip===d.trip).reduce((a,x)=>a+x.km,0).toLocaleString('en-IN')} km<small>Ranchi and back. Biggest towns: ${esc(d.tname)}</small></div>`:'')+`<button type="button" class="day" data-day="${d.id}"><span class="dn" style="background:${dcol(d.id)}">D${d.id}</span><span class="day-name">${esc(d.name)}<small>${d.active} ${d.active===1?'stop':'stops'}${(n=>n?' · '+n+' visited':'')(d.stops.filter(k=>meta[k]&&meta[k].v).length)}${d.via?' · '+esc(d.via):''}</small></span><span class="day-km"><b>${d.km} km</b>${fhr(d.driveH+d.stopH)}</span></button>`).join('')+`</div><div class="hint">Tap a day to see its stops in order on the map.</div>`;
   }else{
     const rows=day.stops.map(k=>{const t=T[k],rej=dec[k]==='reject';
-      return `<div class="row${rej?' rej':''}" data-town="${k}" tabindex="0" role="button"><span class="seq" style="border-color:${rej?'var(--muted)':dcol(day.id)}">${rej?'×':t.seq}</span><span class="row-name"><b>${esc(t.n)}</b><span class="pp pp${t.pr}">P${t.pr}</span><small>${fpop(t.p)} · ${rej?'off the route':'+'+t.leg+' km'} · ${esc(t.d)}${TB[k]?' · <b style="color:var(--beat)">'+TB[k].length+' approved '+(TB[k].length===1?'beat':'beats')+'</b>':''}</small></span>${decBtns(k)}</div>`+(t.bord&&!rej?`<div class="bwrap"><div class="gmaps">${(u=>u.map(x=>`<a class="dir" href="${x.url}" target="_blank" rel="noopener">${u.length===1?'Drive these '+t.bord.length+' beats in order in Google Maps':x.from===x.to?'Google Maps: beat '+t.seq+String.fromCharCode(96+x.from):'Google Maps: beats '+t.seq+String.fromCharCode(96+x.from)+' to '+t.seq+String.fromCharCode(96+x.to)}</a>`).join(''))(chunkUrls(t.bord.map(bpt),false))}</div>${t.bord.map(b=>`<div class="brow" data-beat="${b.i}"><span class="bseq">${t.seq}${b.ord}</span><span>${esc(b.n)}<small>\u20B9${esc(b.rent)} per sq ft</small></span><a class="dir" href="${GM}&destination=${bpt(b)}" target="_blank" rel="noopener">Go</a></div>`).join('')}</div>`:'')}).join('');
+      return `<div class="row${rej?' rej':''}" data-town="${k}" tabindex="0" role="button"><span class="seq" style="border-color:${rej?'var(--muted)':dcol(day.id)}">${rej?'×':t.seq}</span><span class="row-name"><b>${esc(t.n)}</b><span class="pp pp${t.pr}">P${t.pr}</span><small>${fpop(t.p)} · ${rej?'off the route':'+'+t.leg+' km'} · ${esc(t.d)}${DAV.yes[k]?' · DAV':DAV.near[k]?' · DAV near':''}${meta[k]&&meta[k].v?' · <b style="color:var(--ok)">visited</b>':''}${rated(k)?' · rated '+rated(k):''}${TB[k]?' · <b style="color:var(--beat)">'+TB[k].length+' approved '+(TB[k].length===1?'beat':'beats')+'</b>':''}</small></span>${decBtns(k)}</div>`+(t.bord&&!rej?`<div class="bwrap"><div class="gmaps">${(u=>u.map(x=>`<a class="dir" href="${x.url}" target="_blank" rel="noopener">${u.length===1?'Drive these '+t.bord.length+' beats in order in Google Maps':x.from===x.to?'Google Maps: beat '+t.seq+String.fromCharCode(96+x.from):'Google Maps: beats '+t.seq+String.fromCharCode(96+x.from)+' to '+t.seq+String.fromCharCode(96+x.to)}</a>`).join(''))(chunkUrls(t.bord.map(bpt),false))}</div>${t.bord.map(b=>`<div class="brow" data-beat="${b.i}"><span class="bseq">${t.seq}${b.ord}</span><span${dec[b.k]==='reject'?' style="text-decoration:line-through;color:var(--muted)"':''}>${esc(b.n)}${dec[b.k]?` <b style="color:var(--${dec[b.k]==='accept'?'ok':'no'})">${dec[b.k]}ed</b>`:''}<small>\u20B9${esc(b.rent)} per sq ft</small></span><a class="dir" href="${GM}&destination=${bpt(b)}" target="_blank" rel="noopener">Go</a></div>`).join('')}</div>`:'')}).join('');
     const nightN=node(day.night).n,last=day.path[day.path.length-2];
     const tail=day.back?`<div class="row halt"><span></span><span>Then ${day.back} km to the night halt at ${esc(nightN)}.</span></div>`:'';
     $('daySec').innerHTML=`<div class="dayhead"><div class="top"><span class="dn" style="background:${dcol(day.id)}">Day ${day.id}</span><h3>${esc(day.name)}</h3></div>${day.trip?`<p><b>Trip ${day.trip}, day ${day.tday} of ${day.tdays}.</b> ${day.tday===day.tdays?'Back at Ranchi tonight.':'Away from Ranchi tonight.'}</p>`:''}
       <p><b>${day.active} stops · ${day.km} km · about ${fhr(day.driveH+day.stopH)}</b> (${fhr(day.driveH)} driving, ${fhr(day.stopH)} ${state.mode==='pass'?'inside towns':'at stops'}${day.beats?', which includes '+day.beats+' beats at '+BEATMIN+' min each':''})</p>
       <p>Start at ${esc(node(day.from).n)}. Night halt at <b>${esc(nightN)}</b>. ${day.pop?fpop(day.pop)+' people across the stops.':'No population figures for these stops.'}${(n=>n?' <b>'+n+' approved beats</b> in these towns.':'')(day.stops.reduce((a,k)=>a+(TB[k]?TB[k].length:0),0))}</p>
       <div class="gmaps">${(u=>u.map(x=>`<a class="dir" href="${x.url}" target="_blank" rel="noopener">${u.length===1?'Open this day in Google Maps':'Google Maps: part '+(u.indexOf(x)+1)+' of '+u.length}</a>`).join(''))(dayUrls(day))}</div>
+      <div class="gmaps noprint"><button type="button" class="go" id="printDay" style="margin:0">Print this day or save it as PDF</button></div>
       <div class="nav"><button type="button" data-nav="-1" ${day.id===1?'disabled':''}>&lsaquo; Day ${day.id-1}</button><button type="button" data-nav="1" ${day.id===DAYS.length?'disabled':''}>Day ${day.id+1} &rsaquo;</button><button type="button" class="all" data-nav="0">All days</button></div></div>
+      ${fieldPanel(day)}
       <div class="list-head" style="margin-top:14px"><h2>Stops in order</h2><span>${day.stops.length} towns</span></div><div class="rows">${rows}${tail}</div>`;
   }
   drawRoutes();applyView();
@@ -603,8 +702,8 @@ $('planChips').addEventListener('click',e=>{const b=e.target.closest('.chip');if
 $('modeChips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b&&b.dataset.mode!==state.mode)setPlan(state.plan,b.dataset.mode)});
 
 $('copyBtn').onclick=async()=>{
-  const rows=[['Day','Stop','Trip stop no.','Town','District','Base','Population 2026','Priority','Km from previous stop','Night halt','Decision'],
-    ...DAYS.flatMap(d=>d.stops.map(k=>{const t=T[k];return [d.id,t.seq??'',t.ord??'',t.n,t.d,t.base,t.p||'not reported','P'+t.pr,t.leg??'',node(d.night).n,dec[k]||'not decided']}))];
+  const rows=[['Day','Stop','Trip stop no.','Town','District','Base','Population 2026','Priority','Km from previous stop','Night halt','Decision','Visited','Market','Audience','Rent','Competition','Note'],
+    ...DAYS.flatMap(d=>d.stops.map(k=>{const t=T[k];return [d.id,t.seq??'',t.ord??'',t.n,t.d,t.base,t.p||'not reported','P'+t.pr,t.leg??'',node(d.night).n,dec[k]||'not decided',meta[k]&&meta[k].v?'yes':'',...RATE.map(([f])=>meta[k]&&meta[k][f]||''),(meta[k]&&meta[k].note||'').replace(/[\t\n]/g,' ')]}))];
   try{await navigator.clipboard.writeText(rows.map(r=>r.join('\t')).join('\n'));$('copyBtn').textContent='Copied. Paste into a sheet'}
   catch(e){$('copyBtn').textContent='Copy was blocked by the browser'}
   setTimeout(()=>{$('copyBtn').textContent='Copy the full plan as a table'},2500);
@@ -620,7 +719,9 @@ if(SHEET_API){
   pullSheet();setInterval(()=>{if(!document.hidden)pullSheet()},20000);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)pullSheet()});
 }
-new ResizeObserver(()=>map.invalidateSize()).observe($('map'));
+const refit=()=>{map.invalidateSize();if(!userMoved&&!state.sel&&state.beat===null)fitActive()};
+new ResizeObserver(refit).observe($('map'));
+window.addEventListener('load',refit);
 
 /* shared decisions, when the page's data store is available */
 (async()=>{
@@ -629,7 +730,7 @@ new ResizeObserver(()=>map.invalidateSize()).observe($('map'));
     if(!db)return;
     DB=db;
     db.collection('decisions2').onSnapshot(snap=>{
-      for(const d of snap.docs){const v=d.data();if(!v||!T[v.k])continue;if(v.s==='accept'||v.s==='reject')dec[v.k]=v.s;else delete dec[v.k]}
+      for(const d of snap.docs){const v=d.data();if(!v||!known(v.k))continue;if(v.s==='accept'||v.s==='reject')dec[v.k]=v.s;else delete dec[v.k]}
       saveLocal();compute();render();
       if(state.sel)selectTown(T[state.sel],false);
       $('sync').textContent='Shared with everyone who can edit this page';
